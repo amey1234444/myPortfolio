@@ -2,6 +2,7 @@ import { GetStaticPaths, GetStaticProps } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
 
+import ArchitectureExplorer from '../../components/Architecture/ArchitectureExplorer'
 import Layout from '../../components/Layout/Layout'
 import { Arrow, PageIntro } from '../../components/Portfolio/Elements'
 import { ProjectVisual } from '../../components/Portfolio/ProjectCard'
@@ -42,6 +43,9 @@ export default function ProjectDetail({
             <span>{project.caseStudy.status}</span>
           </div>
         )}
+        <a className="text-link architecture-jump" href="#architecture">
+          Explore the architecture <Arrow diagonal />
+        </a>
         <ProjectVisual project={project} />
         <p className="project-note">
           Illustrative project artwork · concept visual
@@ -86,6 +90,11 @@ export default function ProjectDetail({
             <p>{project.category}</p>
           </aside>
         </div>
+        <ArchitectureExplorer
+          key={project.id}
+          projectId={project.id}
+          title={project.title}
+        />
         {project.caseStudy && (
           <div className="case-study-body">
             <section

@@ -1,4 +1,5 @@
 import { getStaticPaths, getStaticProps } from '../pages/projects/[id]'
+import { architectures } from './architecture'
 import { featuredProjects, projects } from './projects'
 
 describe('Project case studies', () => {
@@ -17,6 +18,34 @@ describe('Project case studies', () => {
     })
     expect(await getStaticProps({ params: { id: 'unknown' } })).toEqual({
       notFound: true,
+    })
+  })
+})
+
+describe('Project architecture coverage', () => {
+  it('provides an explorable diagram with connected walkthroughs for every project', () => {
+    projects.forEach((project) => {
+      const architecture = architectures[project.id]
+      expect(architecture).toBeDefined()
+      const ids = architecture.nodes.map((node) => node.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      architecture.edges.forEach((edge) => {
+        expect(ids).toContain(edge.from)
+        expect(ids).toContain(edge.to)
+      })
+      architecture.flows.forEach((flow) => {
+        expect(flow.path.length).toBeGreaterThan(1)
+        flow.path.forEach((id) => expect(ids).toContain(id))
+        flow.path.slice(1).forEach((id, i) => {
+          expect(
+            architecture.edges.some(
+              (edge) =>
+                (edge.from === flow.path[i] && edge.to === id) ||
+                (edge.to === flow.path[i] && edge.from === id)
+            )
+          ).toBe(true)
+        })
+      })
     })
   })
 })

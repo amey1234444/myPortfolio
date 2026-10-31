@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { FormEvent, useState } from 'react'
 
 import { profile } from '../../data/portfolio'
@@ -5,6 +6,7 @@ import { Arrow } from '../Portfolio/Elements'
 import ContactField from './ContactField'
 
 export default function ContactCard() {
+  const [scene, setScene] = useState('mountains')
   const [status, setStatus] = useState('')
   const compose = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -27,6 +29,16 @@ export default function ContactCard() {
   }
   return (
     <section className="contact-postcard" aria-labelledby="postcard-heading">
+      <div className="contact-landscape" aria-hidden="true">
+        <Image
+          key={scene}
+          src={`/scenes/${scene}.webp`}
+          alt=""
+          fill
+          sizes="(max-width: 700px) 100vw, 1300px"
+          quality={85}
+        />
+      </div>
       <div className="postcard-copy">
         <p className="postcard-label">A NOTE FROM YOU → A NEW POSSIBILITY</p>
         <h2 id="postcard-heading">
@@ -51,14 +63,30 @@ export default function ContactCard() {
             LinkedIn ↗
           </a>
         </div>
-        <span className="postcard-signature">Amey.</span>
+        <div
+          className="contact-scenes"
+          role="group"
+          aria-label="Contact background"
+        >
+          {['mountains', 'lakeside', 'forest'].map((name) => (
+            <button
+              type="button"
+              key={name}
+              aria-label={`Use ${name} background`}
+              aria-pressed={scene === name}
+              onClick={() => setScene(name)}
+            >
+              <span
+                aria-hidden="true"
+                className={`scene-swatch scene-${name}`}
+              />
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="postcard-form-side">
-        <div className="postage" aria-hidden="true">
-          <span>FROM YOU</span>
-          <b>✳</b>
-          <span>TO PUNE, IN</span>
-        </div>
+        <p className="contact-form-heading">Let’s start a conversation.</p>
         <form onSubmit={compose}>
           <ContactField
             name="name"

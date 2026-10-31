@@ -87,3 +87,37 @@ names and metrics, with consistent weights, tighter heading tracking, and
 larger body text. Amatic SC remains on the hero and expressive postcard so
 the supplied design direction keeps its character without compromising
 long-form reading.
+
+## Mature typography, landscapes and interactive HLD — 31 October 2026
+
+Preserved the current layout and palette. Manrope now also carries the hero,
+expressive headings and contact section. Removed the Amatic preload/font face,
+sketched letter texture and perpetual letter loop. The hero uses a short,
+staggered fade-up; its carousel retains explicit Pause and manual navigation.
+
+Reviewed the supplied 43.75-second ULTRON recording as a 22-frame sequence
+at two-second intervals, with enlarged architecture frames. Adopted its
+restrained sans-serif hierarchy and sequential explanation of system flows.
+No reference-site brand or claims were copied.
+
+Every project detail includes a keyboard-operable architecture explorer.
+Visitors can inspect components, select a flow, step manually or play one
+walkthrough. The packet animation illustrates data flow; it is not telemetry.
+Playback stops at the last step, on component selection and on hiding the tab;
+it suspends offscreen and honours the site Pause and OS reduced motion.
+On small screens an ordered, interactive component list replaces the SVG,
+with the same walkthrough and explanations available below it.
+
+GRID-X, IMG Creator and News Platform use their repository documentation:
+- https://github.com/amey1234444/GRID_X/blob/main/README.md
+- https://github.com/amey1234444/IMG_CREAETOR/blob/main/docs/platform.md
+- https://github.com/amey1234444/NEWS_PLATFORM/blob/main/news-fetcher-service/SYSTEM_DESIGN.md
+The other six diagrams are explicitly conceptual overviews of the existing
+portfolio descriptions. No deployment topology or performance is invented.
+
+The three landscapes supplied on 31 October are encoded as WebP in
+public/scenes (approximately 543 KiB combined). The full source frames are
+preserved. The mountain landscape is the contact default; lake and forest
+are selectable. Responsive cover positioning and a dark overlay support
+white copy while the form sits on an opaque light surface. Existing animated
+prompts, labels, validation and mailto composition remain intact.
