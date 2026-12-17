@@ -146,16 +146,12 @@ export default function ColourHero() {
               aria-hidden="true"
               key={`${word}-${wi}`}
             >
-              {Array.from(word).map((letter, li) => (
-                <span
-                  className="drawn-letter"
-                  data-letter={letter}
-                  key={`${letter}-${li}`}
-                  style={{ '--letter': wi * 4 + li } as CSSProperties}
-                >
-                  {letter}
-                </span>
-              ))}
+              <span
+                className="drawn-letter"
+                style={{ '--letter': wi * 5 } as CSSProperties}
+              >
+                {word}
+              </span>
             </span>
           ))}
         </h1>

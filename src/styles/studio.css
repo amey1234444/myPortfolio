@@ -131,10 +131,18 @@
   background: var(--accent);
   color: var(--ink);
   padding: 12px 20px;
-  transform: translateY(-150%);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap;
 }
 .portfolio .skip-link:focus {
-  transform: translateY(0);
+  clip-path: none;
+  width: auto;
+  height: auto;
+  padding: 12px 20px;
 }
 .portfolio .site-header {
   top: 0;
@@ -4661,7 +4669,8 @@
 .portfolio .drawn-title {
   font: 650 clamp(48px, 7.7vw, 110px) / 1.07 var(--display);
   text-transform: none;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.05em;
+  column-gap: 0.23em;
   max-width: 1000px;
   margin-inline: auto;
 }
