@@ -4800,9 +4800,10 @@
   overflow: visible;
   fill: currentColor;
   font: 800 130px/1 var(--display);
-  letter-spacing: -0.055em;
+  letter-spacing: .004em;
+  word-spacing: .065em;
   stroke: currentColor;
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 .portfolio .site-header .header-inner {
@@ -5047,7 +5048,23 @@
   .portfolio .portrait-controls button { min-height: 46px; }
 }
 @media (min-aspect-ratio: 2/1) {
-  .portfolio .portrait-stage img { object-position: 50% 24%; }
+  .portfolio .portrait-stage img { object-position: 50% 18%; }
+}
+@media (orientation: landscape) and (max-height: 519px) {
+  .portfolio .colour-hero { height: max(320px, 100svh); }
+  .portfolio .portrait-caption, .portfolio .portrait-index { bottom: 12px; }
+  .portfolio .portrait-caption p, .portfolio .portrait-feature h2 { font-size: 18px; }
+  .portfolio .portrait-index { width: 200px; }
+  .portfolio .portrait-controls button { min-width: 36px; }
+  .portfolio .portrait-feature a, .portfolio .portrait-controls button { font-size: 10px; }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  .portfolio .portrait-caption { top: calc(8vw + 24px); bottom: auto; }
+  .portfolio .portrait-caption p, .portfolio .portrait-caption span {
+    font: 500 10px/1.5 ui-monospace, monospace;
+    text-transform: uppercase;
+    margin: 0;
+  }
 }
 .portfolio .carousel-controls button, .portfolio .experience-navigation button {
   width: auto;
