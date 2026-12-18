@@ -107,8 +107,8 @@ export default function ColourHero() {
       <h1 className="sr-only">Amey Bhagwatkar, software engineer</h1>
       <div className="portrait-stage">
         <Image
-          src="/amey-portrait-refined.webp"
-          alt="Black-and-white portrait of Amey Bhagwatkar in a black suit and open-collar shirt"
+          src="/amey-portrait-original.webp"
+          alt="Studio portrait of Amey Bhagwatkar in a black suit"
           fill
           unoptimized
           priority
