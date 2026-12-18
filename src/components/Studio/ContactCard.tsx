@@ -2,7 +2,6 @@ import Image from 'next/image'
 import { FormEvent, useState } from 'react'
 
 import { profile } from '../../data/portfolio'
-import { Arrow } from '../Portfolio/Elements'
 import ContactField from './ContactField'
 
 export default function ContactCard() {
@@ -40,7 +39,7 @@ export default function ContactCard() {
         />
       </div>
       <div className="postcard-copy">
-        <p className="postcard-label">A NOTE FROM YOU → A NEW POSSIBILITY</p>
+        <p className="postcard-label">CONTACT / PUNE, INDIA</p>
         <h2 id="postcard-heading">
           Good things
           <br />
@@ -53,14 +52,14 @@ export default function ContactCard() {
           building. I&apos;d love to hear about it.
         </p>
         <a href={`mailto:${profile.email}`} className="postcard-email">
-          {profile.email} <Arrow diagonal />
+          {profile.email}
         </a>
         <div className="postcard-social">
           <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub ↗
+            GitHub
           </a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn ↗
+            LinkedIn
           </a>
         </div>
         <div
@@ -117,7 +116,7 @@ export default function ContactCard() {
               Every field is required.
             </span>
             <button type="submit">
-              Let&apos;s talk <Arrow diagonal />
+              Let&apos;s talk
             </button>
           </div>
           <p className="compose-status" role="status">

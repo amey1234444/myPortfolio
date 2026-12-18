@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 import { profile } from '../../data/portfolio'
-import { Arrow } from '../Portfolio/Elements'
 
 const values = [
   {
@@ -45,14 +44,14 @@ export function ValuesCard() {
           onClick={() => setIndex((index + 2) % 3)}
           aria-label="Previous value"
         >
-          ←
+          Previous
         </button>
         <button
           type="button"
           onClick={() => setIndex((index + 1) % 3)}
           aria-label="Next value"
         >
-          →
+          Next
         </button>
         <span>
           {values.map((_, i) => (
@@ -81,7 +80,7 @@ export function CuriosityCard() {
         them. I like learning by making something real.
       </p>
       <a href={`mailto:${profile.email}`} className="text-link">
-        Swap an idea <Arrow diagonal />
+        Swap an idea
       </a>
     </section>
   )
@@ -103,7 +102,7 @@ export function TechStrip() {
       <span className="tech-strip-label">
         TOOLS OF
         <br />
-        THE TRADE ↗
+        THE TRADE
       </span>
       {tech.map(([icon, name]) => (
         <div className="tech-item" key={name}>
@@ -121,9 +120,6 @@ export function AboutBento() {
       <ValuesCard />
       <section className="education-card studio-card reveal">
         <p className="card-kicker">A LITTLE CONTEXT</p>
-        <span className="education-symbol" aria-hidden="true">
-          ↗
-        </span>
         <div>
           <small>LEARNING</small>
           <h3>
@@ -146,7 +142,7 @@ export function AboutBento() {
           </p>
         </div>
         <a href="#experience" className="text-link">
-          Explore my experience <Arrow />
+          Explore my experience
         </a>
       </section>
       <CuriosityCard />
@@ -170,7 +166,7 @@ export function AboutBento() {
           rel="noreferrer"
           className="text-link"
         >
-          Find me on LeetCode <Arrow diagonal />
+          Find me on LeetCode
         </a>
       </section>
       <TechStrip />

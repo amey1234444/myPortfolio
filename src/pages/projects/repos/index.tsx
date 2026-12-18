@@ -1,7 +1,7 @@
 import useSWR from 'swr'
 
 import Layout from '../../../components/Layout/Layout'
-import { Arrow, PageIntro } from '../../../components/Portfolio/Elements'
+import { PageIntro } from '../../../components/Portfolio/Elements'
 import { profile } from '../../../data/portfolio'
 
 type Repository = {
@@ -64,7 +64,6 @@ export default function Repositories() {
                 rel="noreferrer"
               >
                 <h2>{repo.name}</h2>
-                <Arrow diagonal />
               </a>
             ))}
           </div>
@@ -75,7 +74,7 @@ export default function Repositories() {
           target="_blank"
           rel="noreferrer"
         >
-          Visit GitHub <Arrow diagonal />
+          Visit GitHub
         </a>
       </div>
     </Layout>

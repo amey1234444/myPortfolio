@@ -3,7 +3,6 @@ import { KeyboardEvent, useRef, useState } from 'react'
 
 import { experiences } from '../../data/experience'
 import { usePortfolioMotion } from '../Motion/MotionContext'
-import { Arrow } from '../Portfolio/Elements'
 
 export default function Experience() {
   const { paused, reduced } = usePortfolioMotion()
@@ -99,9 +98,6 @@ export default function Experience() {
             </span>
             <strong>{item.company}</strong>
             <span className="experience-tab-role">{item.role}</span>
-            <span className="experience-tab-arrow" aria-hidden="true">
-              ↗
-            </span>
           </button>
         ))}
       </div>
@@ -170,7 +166,7 @@ export default function Experience() {
                   ))}
                 </ol>
                 <div className="experience-footnote">
-                  <span aria-hidden="true">↳</span> {item.company} /{' '}
+                  {item.company} /{' '}
                   {item.period}
                 </div>
               </div>
@@ -193,14 +189,14 @@ export default function Experience() {
               moveTo((selected + experiences.length - 1) % experiences.length)
             }
           >
-            <span aria-hidden="true">←</span>
+            Previous
           </button>
           <button
             type="button"
             aria-label="Next experience"
             onClick={() => moveTo((selected + 1) % experiences.length)}
           >
-            <Arrow />
+            Next
           </button>
         </div>
         <span className="sr-only" role="status">

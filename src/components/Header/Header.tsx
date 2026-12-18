@@ -5,13 +5,60 @@ import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
 
 import { IHeaderProps } from '../../interfaces/Header.interface'
-import { Arrow } from '../Portfolio/Elements'
+import { usePortfolioMotion } from '../Motion/MotionContext'
+
+export function Wordmark() {
+  return (
+    <svg className="driver-name" viewBox="0 0 1440 114" aria-hidden="true" focusable="false">
+      <text x="2" y="99" textLength="1436" lengthAdjust="spacingAndGlyphs">
+        AMEY BHAGWATKAR
+      </text>
+    </svg>
+  )
+}
 
 const Header = ({ links }: IHeaderProps) => {
   const router = useRouter()
+  const { paused, reduced } = usePortfolioMotion()
+  const home = router.pathname === '/'
+  const masthead = useRef<HTMLElement>(null)
   const [opened, setOpened] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const { colorScheme, toggleColorScheme } = useMantineColorScheme()
+
+  useEffect(() => {
+    const bar = masthead.current
+    if (!home || !bar) return undefined
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const progress = paused || reduced
+        ? Number(window.scrollY > 20)
+        : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.6)))
+      const inset = parseFloat(getComputedStyle(bar).paddingLeft) || 0
+      const expanded = Math.max(1, bar.clientWidth - 2 * inset)
+      bar.style.setProperty('--name-top', inset + (28 - inset) * progress + 'px')
+      const scale = Math.min(1, Math.min(202, bar.clientWidth * 0.45) / expanded)
+      bar.style.setProperty('--name-scale', String(1 - (1 - scale) * progress))
+      bar.style.setProperty('--menu-drop', Math.max(0, expanded * 0.079 - 4) * (1 - progress) + 'px')
+      bar.dataset.compact = String(progress >= 0.99)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      delete bar.dataset.compact
+      for (const key of ['--name-top', '--name-scale', '--menu-drop']) {
+        bar.style.removeProperty(key)
+      }
+    }
+  }, [home, paused, reduced])
 
   useEffect(() => {
     setOpened(false)
@@ -30,10 +77,10 @@ const Header = ({ links }: IHeaderProps) => {
   }, [opened])
 
   return (
-    <header className="site-header">
+    <header ref={masthead} className="site-header" data-open={opened}>
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Amey Bhagwatkar home">
-          ab<span>.</span>
+          <Wordmark />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -92,7 +139,7 @@ const Header = ({ links }: IHeaderProps) => {
             </svg>
           </button>
           <a className="header-contact" href="#contact">
-            Let&apos;s talk <Arrow diagonal />
+            Let&apos;s talk
           </a>
           <button
             ref={menuButton}
@@ -103,8 +150,7 @@ const Header = ({ links }: IHeaderProps) => {
             aria-controls="mobile-navigation"
             onClick={() => setOpened(!opened)}
           >
-            <span />
-            <span />
+            {opened ? 'Close' : 'Menu'}
           </button>
         </div>
         <nav
@@ -122,12 +168,11 @@ const Header = ({ links }: IHeaderProps) => {
             >
               <span>0{i + 1}</span>
               {link.label}
-              <Arrow diagonal />
             </Link>
           ))}
-          <a href="#contact" onClick={() => setOpened(false)}>
-            Get in touch <Arrow diagonal />
-          </a>
+          <button type="button" onClick={() => { setOpened(false); openSpotlight() }}>
+            Search pages
+          </button>
         </nav>
       </div>
     </header>

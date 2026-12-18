@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import Layout from '../../components/Layout/Layout'
 import SkillOrbit from '../../components/Motion/SkillOrbit'
-import { Arrow, PageIntro } from '../../components/Portfolio/Elements'
+import { PageIntro } from '../../components/Portfolio/Elements'
 import tools from '../../data/tools'
 
 export default function Tools() {
@@ -49,7 +49,6 @@ export default function Tools() {
             >
               <span className="tool-initial">{tool.title.slice(0, 1)}</span>
               <h2>{tool.title}</h2>
-              <Arrow diagonal />
             </a>
           ))}
         </div>

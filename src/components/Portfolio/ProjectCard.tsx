@@ -1,7 +1,6 @@
 import Link from 'next/link'
 
 import { PortfolioProject } from '../../data/projects'
-import { Arrow } from './Elements'
 
 export function ProjectVisual({ project }: { project: PortfolioProject }) {
   return (
@@ -20,7 +19,7 @@ export function ProjectVisual({ project }: { project: PortfolioProject }) {
           </div>
           <div className="gridx-orbit">
             <span className="gridx-core">
-              G<span>↗</span>
+              G
             </span>
             <i />
             <i />
@@ -69,11 +68,11 @@ export function ProjectVisual({ project }: { project: PortfolioProject }) {
               <i />
               <i />
             </div>
-            <span>RSS → AI → DELIVERY</span>
+            <span>RSS · AI · DELIVERY</span>
           </div>
           <div className="news-event">
             <span>news.refined</span>
-            <b>Ready for the next step ↗</b>
+            <b>Ready for the next step</b>
           </div>
         </div>
       ) : project.visual === 'artist' ? (
@@ -82,7 +81,7 @@ export function ProjectVisual({ project }: { project: PortfolioProject }) {
             <b>
               artist<span>hub</span>
             </b>
-            <span>Discover your next inspiration ↗</span>
+            <span>Discover your next inspiration</span>
           </div>
           <div className="artist-type">
             Where ideas
@@ -104,7 +103,7 @@ export function ProjectVisual({ project }: { project: PortfolioProject }) {
             <b>
               split<span>it.</span>
             </b>
-            <span>Life is better shared ↗</span>
+            <span>Life is better shared</span>
           </div>
           <div className="expense-card">
             <span>THE WEEKEND PLAN</span>
@@ -202,9 +201,6 @@ export default function ProjectCard({
               <h3>{project.title}</h3>
               <p>{project.description}</p>
             </div>
-            <span className="circle-arrow">
-              <Arrow diagonal />
-            </span>
           </div>
           <div className="tag-list">
             {project.stack.slice(0, 4).map((tag) => (
@@ -213,7 +209,7 @@ export default function ProjectCard({
           </div>
           {project.caseStudy && (
             <span className="case-study-link">
-              Explore the case study <Arrow diagonal />
+              Explore the case study
             </span>
           )}
         </div>

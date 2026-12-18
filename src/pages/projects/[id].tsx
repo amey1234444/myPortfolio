@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import ArchitectureExplorer from '../../components/Architecture/ArchitectureExplorer'
 import Layout from '../../components/Layout/Layout'
-import { Arrow, PageIntro } from '../../components/Portfolio/Elements'
+import { PageIntro } from '../../components/Portfolio/Elements'
 import { ProjectVisual } from '../../components/Portfolio/ProjectCard'
 import { PortfolioProject, projects } from '../../data/projects'
 
@@ -30,7 +30,7 @@ export default function ProjectDetail({
       </Head>
       <div className="container page-content project-detail">
         <Link className="text-link back-link" href="/projects">
-          ← Back to projects
+          Back to projects
         </Link>
         <PageIntro
           label={project.kind}
@@ -44,7 +44,7 @@ export default function ProjectDetail({
           </div>
         )}
         <a className="text-link architecture-jump" href="#architecture">
-          Explore the architecture <Arrow diagonal />
+          Explore the architecture
         </a>
         <ProjectVisual project={project} />
         <p className="project-note">
@@ -69,7 +69,6 @@ export default function ProjectDetail({
                   {url.includes('github.com')
                     ? 'View source code'
                     : 'Open live project'}{' '}
-                  <Arrow diagonal />
                 </a>
               ))
             ) : (
@@ -164,7 +163,6 @@ export default function ProjectDetail({
                     rel="noreferrer"
                   >
                     {source.label}
-                    <Arrow diagonal />
                   </a>
                 ))}
               </div>
@@ -176,7 +174,6 @@ export default function ProjectDetail({
             <p className="eyebrow">NEXT PROJECT</p>
             <h3>{nextProject.title}</h3>
           </div>
-          <Arrow diagonal />
         </Link>
       </div>
     </Layout>

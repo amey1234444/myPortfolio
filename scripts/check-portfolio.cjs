@@ -27,6 +27,11 @@ async function main() {
         await waitForContent()
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
         if (overflow) throw new Error('Horizontal overflow at ' + width + ': ' + route)
+        if (route === '/') await page.locator('.portrait-stage img').evaluate(img => img.decode())
+        const arrows = await page.locator('.portfolio').evaluate(el =>
+          /[\u2190-\u21ff\u2794-\u27bf▷›»«‹]/u.test(el.innerText) || !!el.querySelector('svg marker, [marker-end]')
+        )
+        if (arrows) throw new Error('Unexpected arrow on ' + route)
         if (!(await page.locator('main').isVisible())) throw new Error('Main content missing: ' + route)
       }
     }
@@ -137,6 +142,9 @@ async function main() {
     await moving.getByRole('heading', { name: 'Make it connect', exact: true }).waitFor()
     await moving.waitForTimeout(800)
     console.log('SCREENSHOT_BLUE=' + (await moving.screenshot({ type: 'jpeg', quality: 65 })).toString('base64'))
+    await moving.evaluate(() => window.scrollTo({ top: innerHeight, behavior: 'instant' }))
+    await moving.locator('.site-header[data-compact="true"]').waitFor({ timeout: 4000 })
+    if (await moving.locator('.site-header .brand').evaluate(el => el.getBoundingClientRect().width > 210)) throw new Error('Name did not contract on scroll')
     await moving.getByRole('button', { name: 'Pause animations', exact: false }).click()
     const activeAnimations = await moving.locator('.colour-hero').evaluate(el => el.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length)
     if (activeAnimations) throw new Error('Pause control did not stop hero animation')

@@ -21,7 +21,7 @@ const groups = [
   },
   {
     name: 'Problem solving',
-    symbol: '↗',
+    symbol: '∑',
     tools: 'C++ · Algorithms · Data structures',
     text: 'Breaking a complicated problem into smaller, testable pieces. Then looking for a simpler solution.',
   },
@@ -65,7 +65,7 @@ export default function SkillOrbit() {
       </div>
       <div className="universe-top">
         <span>A FEW THINGS IN MY ORBIT</span>
-        <span>Always learning ↗</span>
+        <span>Always learning</span>
       </div>
       <div className="universe-stage" aria-hidden="true">
         <span className="universe-word">SKILLS</span>

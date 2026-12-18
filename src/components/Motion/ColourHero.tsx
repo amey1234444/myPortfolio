@@ -1,49 +1,29 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { CSSProperties, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import { Arrow } from '../Portfolio/Elements'
 import { usePortfolioMotion } from './MotionContext'
 
 export const heroScenes = [
   {
     title: "Hi, I'm Amey",
-    subtitle: 'Developer. Problem solver. Curious human.',
-    description:
-      'I build full-stack applications and AI tools. Based in Pune, always following the next good question.',
     cta: 'Meet the developer',
     href: '/about',
-    tone: 'sun',
-    note: 'A little logic. A little imagination.',
   },
   {
     title: 'Ideas into images',
-    subtitle: 'IMG Creator',
-    description:
-      'An image studio with private galleries, generation workers and a training workflow. From the first prompt to the system behind it.',
     cta: 'Explore IMG Creator',
     href: '/projects/6',
-    tone: 'rose',
-    note: 'An experiment in possibility.',
   },
   {
     title: 'Make it connect',
-    subtitle: 'GRID-X',
-    description:
-      'Drawings, production, inspections and partners. A shared operating system for the people making things happen.',
     cta: 'Explore GRID-X',
     href: '/projects/8',
-    tone: 'sky',
-    note: 'Built for the moving parts.',
   },
   {
     title: 'Find the signal',
-    subtitle: 'News Platform',
-    description:
-      'RSS feeds become structured stories through an event-driven pipeline. Java, Kafka and a little artificial intelligence.',
     cta: 'Explore News Platform',
     href: '/projects/7',
-    tone: 'lilac',
-    note: 'Curiosity, delivered.',
   },
 ]
 
@@ -101,11 +81,8 @@ export default function ColourHero() {
     <section
       ref={root}
       className="colour-hero"
-      data-tone={scene.tone}
       aria-label="Introduction and selected projects"
       aria-roledescription="carousel"
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
       onFocusCapture={(event) => {
         if (!(event.target as HTMLElement).closest('.hero-motion')) {
           setInteracting(true)
@@ -127,111 +104,65 @@ export default function ColourHero() {
         touch.current = null
       }}
     >
-      <div
-        key={`wash-${index}`}
-        className="hero-colour-wash"
-        aria-hidden="true"
-      />
-      <div className="hero-margin-note" aria-hidden="true">
-        AMEY BHAGWATKAR / PUNE, INDIA
+      <h1 className="sr-only">Amey Bhagwatkar, software engineer</h1>
+      <div className="portrait-stage">
+        <Image
+          src="/amey-studio.webp"
+          alt="Black-and-white studio portrait of Amey Bhagwatkar"
+          fill
+          unoptimized
+          priority
+        />
       </div>
-      <div className="hero-scene" key={index}>
-        <div className="hero-doodle" aria-hidden="true">
-          ✳
+      <div className="portrait-caption">
+        <p>Software engineer</p>
+        <span>Pune, India</span>
+      </div>
+      <div
+        className="portrait-index"
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+      >
+        <div className="portrait-feature" key={scene.href}>
+          <h2>{scene.title}</h2>
+          <Link href={scene.href}>{scene.cta}</Link>
         </div>
-        <h1 className="drawn-title" aria-label={scene.title}>
-          {scene.title.split(' ').map((word, wi) => (
-            <span
-              className="drawn-word"
-              aria-hidden="true"
-              key={`${word}-${wi}`}
+        <div className="portrait-controls" role="group" aria-label="Choose introduction slide">
+          {heroScenes.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              aria-label={`Show ${item.title}`}
+              aria-pressed={index === i}
+              onClick={() => choose(i)}
             >
-              <span
-                className="drawn-letter"
-                style={{ '--letter': wi * 5 } as CSSProperties}
-              >
-                {word}
-              </span>
-            </span>
+              0{i + 1}
+            </button>
           ))}
-        </h1>
-        <p className="hero-subtitle">{scene.subtitle}</p>
-        <p className="hero-description">{scene.description}</p>
-        <Link href={scene.href} className="hero-cta">
-          {scene.cta}
-          <Arrow diagonal />
-        </Link>
-      </div>
-      <div
-        className="hero-pagination"
-        role="group"
-        aria-label="Choose introduction slide"
-      >
-        <button
-          type="button"
-          className="hero-arrow"
-          aria-label="Previous slide"
-          onClick={() => choose(index - 1)}
+          {!reduced && (
+            <button
+              className="hero-motion"
+              type="button"
+              onClick={() => {
+                if (paused || !interacting) toggleMotion()
+                setInteracting(false)
+              }}
+              aria-label={paused || interacting ? 'Play slideshow' : 'Pause slideshow'}
+            >
+              {paused || interacting ? 'Play' : 'Pause'}
+            </button>
+          )}
+        </div>
+        <div
+          className="hero-timer"
+          key={`timer-${index}-${running}`}
+          data-running={running}
+          aria-hidden="true"
         >
-          ←
-        </button>
-        {heroScenes.map((item, i) => (
-          <button
-            key={item.title}
-            type="button"
-            className="hero-dot"
-            aria-label={`Show ${item.title}`}
-            aria-pressed={index === i}
-            onClick={() => choose(i)}
-          >
-            <span />
-          </button>
-        ))}
-        <button
-          type="button"
-          className="hero-arrow"
-          aria-label="Next slide"
-          onClick={() => choose(index + 1)}
-        >
-          →
-        </button>
+          <span />
+        </div>
       </div>
-      <div className="hero-bottom-bar">
-        <span className="hero-handnote">{scene.note}</span>
-        <a href="#work" className="hero-scroll">
-          Selected work <span aria-hidden="true">↓</span>
-        </a>
-        <button
-          className="hero-motion"
-          type="button"
-          onClick={() => {
-            if (paused) toggleMotion()
-            else if (!interacting) toggleMotion()
-            setInteracting(false)
-          }}
-          aria-label={
-            paused || interacting ? 'Play slideshow' : 'Pause slideshow'
-          }
-          disabled={reduced}
-        >
-          {reduced
-            ? 'Reduced motion'
-            : paused || interacting
-            ? 'Play slideshow ▷'
-            : 'Pause slideshow Ⅱ'}
-        </button>
-      </div>
-      <div
-        className="hero-timer"
-        key={`timer-${index}-${running}`}
-        data-running={running}
-        aria-hidden="true"
-      >
-        <span />
-      </div>
-      <p className="sr-only" aria-live="polite">
-        {announcement}
-      </p>
+      <p className="sr-only" aria-live="polite">{announcement}</p>
     </section>
   )
 }

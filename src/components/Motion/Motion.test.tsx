@@ -4,7 +4,7 @@ import ColourHero from './ColourHero'
 import { MotionContext } from './MotionContext'
 import SkillOrbit from './SkillOrbit'
 
-describe('Colour and motion controls', () => {
+describe('Portrait and motion controls', () => {
   afterEach(() => jest.useRealTimers())
   it('advances automatically, then stops after a visitor chooses a slide', () => {
     jest.useFakeTimers()
@@ -41,7 +41,7 @@ describe('Colour and motion controls', () => {
       jest.advanceTimersByTime(16000)
     })
     expect(screen.getByRole('heading', { name: "Hi, I'm Amey" })).toBeVisible()
-    fireEvent.click(screen.getByRole('button', { name: 'Previous slide' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Show Find the signal' }))
     expect(
       screen.getByRole('heading', { name: 'Find the signal' })
     ).toBeVisible()

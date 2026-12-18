@@ -4,7 +4,7 @@ import Experience from '../components/Experience/Experience'
 import Layout from '../components/Layout/Layout'
 import ColourHero from '../components/Motion/ColourHero'
 import SkillOrbit from '../components/Motion/SkillOrbit'
-import { Arrow, SectionHeading } from '../components/Portfolio/Elements'
+import { SectionHeading } from '../components/Portfolio/Elements'
 import ProjectCard from '../components/Portfolio/ProjectCard'
 import ActivitySection from '../components/Studio/ActivitySection'
 import { AboutBento } from '../components/Studio/Studio'
@@ -14,6 +14,10 @@ export default function HomePage() {
   return (
     <Layout>
       <ColourHero />
+      <section className="profile-statement reveal" aria-label="Introduction">
+        <p>I build software for the factory floor, the newsroom and the image studio.</p>
+        <Link href="/about" className="text-link">About me</Link>
+      </section>
       <section className="container studio-section" id="work">
         <SectionHeading
           number="01"
@@ -27,7 +31,7 @@ export default function HomePage() {
           }
         >
           <Link className="text-link" href="/projects">
-            View all projects <Arrow diagonal />
+            View all projects
           </Link>
         </SectionHeading>
         <div className="project-grid featured-projects">
@@ -49,7 +53,7 @@ export default function HomePage() {
           }
         >
           <Link href="/about" className="text-link">
-            The longer version <Arrow diagonal />
+            The longer version
           </Link>
         </SectionHeading>
         <AboutBento />

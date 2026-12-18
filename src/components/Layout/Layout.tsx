@@ -5,7 +5,7 @@ import { FC, useEffect, useState } from 'react'
 import { profile } from '../../data/portfolio'
 import { ILayoutProps } from '../../interfaces/Layout.interface'
 import { navigation } from '../../routes/navigation'
-import Header from '../Header/Header'
+import Header, { Wordmark } from '../Header/Header'
 import { MotionContext } from '../Motion/MotionContext'
 import ContactCard from '../Studio/ContactCard'
 
@@ -111,12 +111,12 @@ const Layout: FC<ILayoutProps> = ({ children }) => {
                 onClick={toggleMotion}
                 aria-pressed={paused}
               >
-                {paused ? 'Play animations' : 'Pause animations'}{' '}
-                <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>
+                {paused ? 'Play animations' : 'Pause animations'}
               </button>
-              <a href="#main-content">Back to top ↑</a>
+              <a href="#main-content">Back to top</a>
             </div>
           </div>
+          <div className="closing-name"><Wordmark /></div>
         </footer>
       </div>
     </MotionContext.Provider>

@@ -21,7 +21,7 @@ export default function About() {
         />
         <AboutBento />
         <div className="about-letter reveal">
-          <span className="handwritten">A small introduction ↘</span>
+          <span className="handwritten">A small introduction</span>
           <div>
             <h2>
               I like understanding how things work.

@@ -3,7 +3,7 @@ import { KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { profile } from '../../data/portfolio'
 import { ActivityData } from '../../lib/activity'
 import BadgeCollection from '../Badges/BadgeCollection'
-import { Arrow, SectionHeading } from '../Portfolio/Elements'
+import { SectionHeading } from '../Portfolio/Elements'
 
 function Heatmap({ data, platform }: { data: ActivityData; platform: string }) {
   const [active, setActive] = useState(data.days.length - 1)
@@ -143,7 +143,7 @@ export function ActivityCard({
       <div className="activity-header">
         <div className="activity-identity">
           <span className="platform-mark" aria-hidden="true">
-            {platform === 'github' ? '⌘' : '〈/〉'}
+            {platform === 'github' ? '⌘' : 'LC'}
           </span>
           <div>
             <h3 id={`${platform}-title`}>{label}</h3>
@@ -158,7 +158,7 @@ export function ActivityCard({
           rel="noreferrer"
           aria-label={`View ${label} profile`}
         >
-          <Arrow diagonal />
+          Profile
         </a>
       </div>
       {error ? (
@@ -166,7 +166,7 @@ export function ActivityCard({
           <p>The calendar couldn&apos;t load right now.</p>
           <span>Your profile is still one click away.</span>
           <button type="button" onClick={() => setAttempt(attempt + 1)}>
-            Retry {label} calendar ↻
+            Retry {label} calendar
           </button>
         </div>
       ) : !data ? (

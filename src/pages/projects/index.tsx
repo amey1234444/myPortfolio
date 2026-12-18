@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import Layout from '../../components/Layout/Layout'
-import { Arrow, PageIntro } from '../../components/Portfolio/Elements'
+import { PageIntro } from '../../components/Portfolio/Elements'
 import ProjectCard from '../../components/Portfolio/ProjectCard'
 import { profile } from '../../data/portfolio'
 import { projects } from '../../data/projects'
@@ -45,7 +45,7 @@ export default function Projects() {
             target="_blank"
             rel="noreferrer"
           >
-            GitHub <Arrow diagonal />
+            GitHub
           </a>
         </div>
         <p className="sr-only" role="status">

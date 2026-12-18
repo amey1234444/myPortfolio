@@ -133,30 +133,16 @@ export default function ArchitectureExplorer({
             ? 'Animations paused'
             : playing
             ? 'Pause walkthrough'
-            : 'Play walkthrough'}{' '}
-          <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>
+            : 'Play walkthrough'}
         </button>
       </div>
       <div className="architecture-canvas">
         <svg
           className="architecture-map"
-          viewBox="0 0 900 475"
+          viewBox={architecture.nodes.length === 3 ? '0 0 900 230' : '0 0 900 475'}
           role="group"
           aria-label={`${title} architecture. Select a component to inspect it.`}
         >
-          <defs>
-            <marker
-              id={`hld-arrow-${projectId}`}
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="5"
-              markerHeight="5"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
-            </marker>
-          </defs>
           {architecture.edges.map((edge, i) => {
             const from = architecture.nodes.find(
               (node) => node.id === edge.from
@@ -181,7 +167,6 @@ export default function ArchitectureExplorer({
                 <path
                   d={connection(from, to, paired)}
                   fill="none"
-                  markerEnd={`url(#hld-arrow-${projectId})`}
                 />
                 {current && (
                   <path
@@ -260,7 +245,6 @@ export default function ArchitectureExplorer({
                 <strong>{node.title}</strong>
                 <small>{node.tech}</small>
               </span>
-              <span aria-hidden="true">↗</span>
             </button>
           ))}
         </div>
@@ -269,7 +253,7 @@ export default function ArchitectureExplorer({
             <i /> Selected component
           </span>
           <span>
-            Arrows show communication · animation illustrates the selected flow
+            Select a component to see its role in the system.
           </span>
         </div>
       </div>
@@ -319,7 +303,7 @@ export default function ArchitectureExplorer({
               type="button"
               onClick={() => select((step + 1) % path.length)}
             >
-              {step === path.length - 1 ? 'Restart' : 'Next step'} →
+              {step === path.length - 1 ? 'Restart' : 'Next step'}
             </button>
           </div>
         </div>

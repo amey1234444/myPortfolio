@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import snapshot from '../../data/badges.json'
 import { profile } from '../../data/portfolio'
 import { ProfileBadge } from '../../lib/badges'
-import { Arrow } from '../Portfolio/Elements'
 
 const initial = snapshot.badges as ProfileBadge[]
 const featuredIds = [
@@ -145,7 +144,7 @@ export default function BadgeCollection() {
       <div className="badge-overview">
         <div>
           <span className="badge-platform-icon" aria-hidden="true">
-            〈/〉
+            LC
           </span>
           <strong>{lcCount}</strong>
           <span>LeetCode badges</span>
@@ -155,12 +154,12 @@ export default function BadgeCollection() {
             rel="noreferrer"
             aria-label="View LeetCode badges on profile"
           >
-            <Arrow diagonal />
+            Profile
           </a>
         </div>
         <div>
           <span className="badge-platform-icon" aria-hidden="true">
-            ↗
+            GH
           </span>
           <strong>{ghCount}</strong>
           <span>GitHub achievements</span>
@@ -170,7 +169,7 @@ export default function BadgeCollection() {
             rel="noreferrer"
             aria-label="View GitHub achievements on profile"
           >
-            <Arrow diagonal />
+            Profile
           </a>
         </div>
       </div>
@@ -212,7 +211,6 @@ export default function BadgeCollection() {
           >
             <span className="badge-card-top">
               <span>{badge.platform === 'github' ? 'GITHUB' : 'LEETCODE'}</span>
-              <span aria-hidden="true">↗</span>
             </span>
             <BadgeArt badge={badge} />
             <h3>{badge.name}</h3>
@@ -229,7 +227,7 @@ export default function BadgeCollection() {
           className="badge-show-more"
           onClick={() => setLimit(limit + 12)}
         >
-          Show more badges <span>↓</span>
+          Show more badges
         </button>
       )}
       <div className="badge-source">
@@ -285,7 +283,6 @@ export default function BadgeCollection() {
             className="text-link"
           >
             View on {selected.platform === 'github' ? 'GitHub' : 'LeetCode'}{' '}
-            <Arrow diagonal />
           </a>
         </dialog>
       )}
