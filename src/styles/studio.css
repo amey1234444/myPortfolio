@@ -4794,14 +4794,20 @@
   --gutter: clamp(16px, 1.8vw, 42px);
 }
 .portfolio .driver-name {
-  display: block;
+  display: flex;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1440 / 114;
+  pointer-events: none;
+}
+.portfolio .driver-name svg {
+  flex: none;
+  height: 100%;
+  min-width: 0;
+  transform-origin: center;
   overflow: visible;
   fill: currentColor;
   font: 800 130px/1 var(--display);
-  letter-spacing: .004em;
-  word-spacing: .065em;
+  letter-spacing: normal;
   stroke: currentColor;
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -4951,20 +4957,23 @@
 }
 .portfolio .portrait-stage {
   position: absolute;
-  inset: 0;
+  inset: 4% 0 0;
+  width: min(100%, 176svh);
+  margin-inline: auto;
   z-index: -2;
+  mask-image: linear-gradient(transparent, black 10%);
   animation: portrait-settle 1.2s cubic-bezier(.16,1,.3,1) both;
 }
 .portfolio .portrait-stage img {
   object-fit: cover;
-  object-position: 50% 13%;
+  object-position: 50% 25%;
 }
 .portfolio .colour-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #000b, transparent 29%);
+  background: linear-gradient(0deg, #0008, transparent 19%);
 }
 .portfolio .portrait-caption, .portfolio .portrait-index {
   position: absolute;
@@ -4985,7 +4994,14 @@
 }
 .portfolio .portrait-caption span { color: #d7d7d7; }
 .portfolio .portrait-index { right: var(--gutter); width: max(230px, 19vw); }
-.portfolio .portrait-feature { animation: menu-reveal 520ms ease both; }
+.portfolio .portrait-feature h2 {
+  transform-origin: center bottom;
+  animation: project-turn 620ms cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes project-turn {
+  from { opacity: 0; transform: perspective(420px) translateY(5px) rotateX(-80deg); }
+  to { opacity: 1; transform: perspective(420px) translateY(0) rotateX(0deg); }
+}
 .portfolio .portrait-feature a { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio .portrait-feature a:hover { color: #ff8e7c; }
 .portfolio .portrait-controls { display: flex; margin-top: 6px; }
@@ -5023,17 +5039,22 @@
 .portfolio[data-page='home'] :is(#work, #experience, #contact, #badges, #about, .experience-tabs button) {
   scroll-margin-top: 82px;
 }
-.portfolio .closing-name { color: #171716; background: var(--race); padding: 5vw var(--gutter) var(--gutter); }
+.portfolio .closing-name { display: block; color: #171716; background: var(--race); padding: 5vw var(--gutter) var(--gutter); }
 @keyframes portrait-settle {
   from { opacity: .5; transform: scale(1.045); }
   to { opacity: 1; transform: none; }
 }
 @media (max-aspect-ratio: 4/5) {
   .portfolio .portrait-stage {
-    top: auto;
-    height: min(100%, 177vw);
-    bottom: max(0px, (100% - 177vw) * .54);
-    mask-image: linear-gradient(transparent, black 12%, black 78%, transparent);
+    top: max(54px, (100% - 177vw) * .42);
+    height: min(177vw, calc(100% - 152px));
+    mask-image: linear-gradient(transparent, black 11%, black 89%, transparent);
+  }
+  .portfolio .portrait-index { bottom: 18px; }
+  .portfolio .portrait-feature h2 { margin-bottom: 2px; }
+  .portfolio .portrait-controls { margin-top: 2px; }
+  .portfolio .portrait-stage img {
+    object-position: center;
   }
   .portfolio .portrait-caption { top: calc(8vw + 20px); bottom: auto; }
   .portfolio .portrait-caption p, .portfolio .portrait-caption span {
@@ -5047,8 +5068,15 @@
   .portfolio .portrait-feature h2 { font-size: 26px; }
   .portfolio .portrait-controls button { min-height: 46px; }
 }
-@media (min-aspect-ratio: 2/1) {
-  .portfolio .portrait-stage img { object-position: 50% 18%; }
+@media (min-aspect-ratio: 17/10) {
+  .portfolio .portrait-stage {
+    mask-image: linear-gradient(transparent, black 10%),
+      linear-gradient(90deg, transparent, black 17%, black 83%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  .portfolio .portrait-stage { top: 9%; width: 162svh; }
 }
 @media (orientation: landscape) and (max-height: 519px) {
   .portfolio .colour-hero { height: max(320px, 100svh); }

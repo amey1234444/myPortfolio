@@ -116,7 +116,9 @@ const Layout: FC<ILayoutProps> = ({ children }) => {
               <a href="#main-content">Back to top</a>
             </div>
           </div>
-          <div className="closing-name"><Wordmark /></div>
+          <a className="closing-name" href="#main-content" aria-label="Amey Bhagwatkar, back to top">
+            <Wordmark />
+          </a>
         </footer>
       </div>
     </MotionContext.Provider>
